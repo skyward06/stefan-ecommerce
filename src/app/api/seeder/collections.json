@@ -1,0 +1,154 @@
+[
+  {
+    "id": "67781671e2c1924c04caaba8",
+    "name": "Flash Deals",
+    "slug": "flash-deals",
+    "productIDs": [
+      "677297f4af9c2b3bf6439172",
+      "677297f4af9c2b3bf6439173",
+      "677297f4af9c2b3bf6439174",
+      "677297f4af9c2b3bf6439175",
+      "677297f4af9c2b3bf6439176",
+      "677297f4af9c2b3bf6439177"
+    ],
+    "createdAt": "2025-01-03T16:55:13.689Z",
+    "updatedAt": "2025-01-03T16:55:13.689Z"
+  },
+  {
+    "id": "67781685e2c1924c04caaba9",
+    "name": "More Products",
+    "slug": "more-products",
+    "productIDs": [
+      "677297f4af9c2b3bf6439174",
+      "677297f4af9c2b3bf6439175",
+      "677297f4af9c2b3bf6439176",
+      "677297f4af9c2b3bf6439177",
+      "677297f4af9c2b3bf6439178",
+      "677297f4af9c2b3bf6439179"
+    ],
+    "createdAt": "2025-01-03T16:55:33.930Z",
+    "updatedAt": "2025-01-03T16:55:33.930Z"
+  },
+  {
+    "id": "6778297377c99bec796111d7",
+    "name": "New Arrivals",
+    "slug": "new-arrivals",
+    "productIDs": [
+      "677297f4af9c2b3bf6439172",
+      "677297f4af9c2b3bf6439173",
+      "677297f4af9c2b3bf6439174",
+      "677297f4af9c2b3bf6439175",
+      "677297f4af9c2b3bf6439176",
+      "677297f4af9c2b3bf6439177"
+    ],
+    "createdAt": "2025-01-03T18:16:19.064Z",
+    "updatedAt": "2025-01-03T18:16:19.064Z"
+  },
+  {
+    "id": "67782b1f77c99bec796111d8",
+    "name": "Cars",
+    "slug": "cars",
+    "productIDs": [
+      "677297f4af9c2b3bf6439172",
+      "677297f4af9c2b3bf6439173",
+      "677297f4af9c2b3bf6439174",
+      "677297f4af9c2b3bf6439175",
+      "677297f4af9c2b3bf6439176",
+      "677297f4af9c2b3bf6439177",
+      "677297f4af9c2b3bf6439178",
+      "677297f4af9c2b3bf6439179"
+    ],
+    "createdAt": "2025-01-03T18:23:27.750Z",
+    "updatedAt": "2025-01-03T18:23:27.750Z"
+  },
+  {
+    "id": "67782b7177c99bec796111d9",
+    "name": "Mobile Phones",
+    "slug": "mobile-phones",
+    "productIDs": [
+      "677297f4af9c2b3bf6439173",
+      "677297f4af9c2b3bf6439174",
+      "677297f4af9c2b3bf6439175",
+      "677297f4af9c2b3bf6439176",
+      "677297f4af9c2b3bf6439177",
+      "677297f4af9c2b3bf6439178"
+    ],
+    "createdAt": "2025-01-03T18:24:49.022Z",
+    "updatedAt": "2025-01-03T18:24:49.022Z"
+  },
+  {
+    "id": "67782d8277c99bec796111da",
+    "name": "Optics / Watch",
+    "slug": "optics--watch",
+    "productIDs": [
+      "677297f4af9c2b3bf6439172",
+      "677297f4af9c2b3bf6439174",
+      "677297f4af9c2b3bf6439175",
+      "677297f4af9c2b3bf6439176",
+      "677297f4af9c2b3bf6439178",
+      "677297f4af9c2b3bf6439179"
+    ],
+    "createdAt": "2025-01-03T18:33:38.995Z",
+    "updatedAt": "2025-01-03T18:33:38.995Z"
+  },
+  {
+    "id": "67a11ec81e03d19d063e800b",
+    "name": "New Collection",
+    "slug": "new-collection",
+    "productIDs": [
+      "677297f4af9c2b3bf6439173",
+      "677297f4af9c2b3bf6439174",
+      "677297f4af9c2b3bf6439175",
+      "677297f4af9c2b3bf6439176",
+      "677297f4af9c2b3bf6439177",
+      "677297f4af9c2b3bf6439178",
+      "677297f4af9c2b3bf6439179",
+      "6781071f0d2f5001ff77a65b",
+      "6781071f0d2f5001ff77a65c",
+      "6781071f0d2f5001ff77a65d",
+      "6781071f0d2f5001ff77a65e",
+      "6781071f0d2f5001ff77a65f",
+      "6781071f0d2f5001ff77a660",
+      "6781071f0d2f5001ff77a661",
+      "6781071f0d2f5001ff77a662",
+      "6781071f0d2f5001ff77a663",
+      "6781071f0d2f5001ff77a664"
+    ],
+    "createdAt": "2025-02-03T19:53:44.136Z",
+    "updatedAt": "2025-07-08T07:51:16.081Z"
+  },
+  {
+    "id": "6877e93876a50407d1091c9c",
+    "name": "Top Sales Products",
+    "slug": "top-sales-products",
+    "createdAt": "2025-07-16T18:02:32.617Z",
+    "updatedAt": "2025-07-16T18:02:32.617Z",
+    "productIDs": [
+      "677297f4af9c2b3bf6439172",
+      "677297f4af9c2b3bf6439173",
+      "677297f4af9c2b3bf6439174",
+      "677297f4af9c2b3bf6439175",
+      "677297f4af9c2b3bf6439176",
+      "677297f4af9c2b3bf6439177",
+      "677297f4af9c2b3bf6439178",
+      "677297f4af9c2b3bf6439179"
+    ]
+  },
+  {
+    "id": "6877f60b76a50407d1091c9e",
+    "name": "Popular Products",
+    "slug": "popular-products",
+    "createdAt": "2025-07-16T18:57:15.890Z",
+    "updatedAt": "2025-07-16T18:57:15.890Z",
+    "productIDs": [
+      "677297f4af9c2b3bf6439173",
+      "677297f4af9c2b3bf6439175",
+      "677297f4af9c2b3bf6439177",
+      "677297f4af9c2b3bf6439178",
+      "677297f4af9c2b3bf6439179",
+      "678106190d2f5001ff77a659",
+      "678106190d2f5001ff77a65a",
+      "6781071f0d2f5001ff77a65b"
+    ]
+  }
+]

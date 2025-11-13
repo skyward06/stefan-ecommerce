@@ -1,0 +1,14 @@
+[
+  {
+    "id": "6894d7c72083df7f6549f5e2",
+    "name": "Standard Shipping",
+    "createdAt": "2025-08-07T16:43:51.292Z",
+    "updatedAt": "2025-08-07T16:43:51.292Z"
+  },
+  {
+    "id": "6894d7d52083df7f6549f5e4",
+    "name": "Express Shipping",
+    "createdAt": "2025-08-07T16:44:05.923Z",
+    "updatedAt": "2025-08-07T16:44:05.923Z"
+  }
+]

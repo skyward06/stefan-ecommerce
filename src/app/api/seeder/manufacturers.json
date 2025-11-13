@@ -1,0 +1,32 @@
+[
+  {
+    "id": "67af26af66ca6b232a653ccf",
+    "name": "Google",
+    "country": "USA",
+    "website": "http://www.goole.com",
+    "email": "google@example.com",
+    "phone": "0123456789",
+    "createdAt": "2025-02-14T11:19:11.927Z",
+    "updatedAt": "2025-02-14T11:19:11.927Z"
+  },
+  {
+    "id": "67af287766ca6b232a653cd0",
+    "name": "Meta",
+    "country": "USA",
+    "website": "http://www.meta.com",
+    "email": "meta@example.com",
+    "phone": "0123456789",
+    "createdAt": "2025-02-14T11:26:47.524Z",
+    "updatedAt": "2025-02-14T11:26:47.524Z"
+  },
+  {
+    "id": "67af2c1466ca6b232a653cd1",
+    "name": "Apple",
+    "country": "USA",
+    "website": "http://www.apple.com",
+    "email": "apple@example.com",
+    "phone": "0123456789",
+    "createdAt": "2025-02-14T11:42:12.695Z",
+    "updatedAt": "2025-02-14T13:34:49.976Z"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "676ef7e8916ea9140d2fc509",
+    "name": "twitter",
+    "url": "https://twitter.com",
+    "createdAt": "2024-12-27T18:54:32.505Z",
+    "updatedAt": "2025-01-27T13:06:58.285Z"
+  },
+  {
+    "id": "676ef7e8916ea9140d2fc50d",
+    "name": "playStore",
+    "url": "https://play.google.com",
+    "createdAt": "2024-12-27T18:54:32.505Z",
+    "updatedAt": "2025-01-27T13:06:58.285Z"
+  },
+  {
+    "id": "676ef7e8916ea9140d2fc50a",
+    "name": "facebook",
+    "url": "https://www.facebook.com",
+    "createdAt": "2024-12-27T18:54:32.505Z",
+    "updatedAt": "2025-01-27T13:06:58.285Z"
+  },
+  {
+    "id": "676ef7e8916ea9140d2fc50e",
+    "name": "instagram",
+    "url": "https://www.instagram.com",
+    "createdAt": "2024-12-27T18:54:32.505Z",
+    "updatedAt": "2025-01-27T13:06:58.285Z"
+  },
+  {
+    "id": "676ef7e8916ea9140d2fc50c",
+    "name": "youtube",
+    "url": "https://youtube.com",
+    "createdAt": "2024-12-27T18:54:32.505Z",
+    "updatedAt": "2025-01-27T13:06:58.285Z"
+  },
+  {
+    "id": "676ef7e8916ea9140d2fc50b",
+    "name": "appStore",
+    "url": "https://www.apple.com",
+    "createdAt": "2024-12-27T18:54:32.505Z",
+    "updatedAt": "2025-01-27T13:06:58.285Z"
+  }
+]

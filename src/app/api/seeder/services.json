@@ -1,0 +1,38 @@
+[
+  {
+    "id": "6776fb40d984ac9e55c8501e",
+    "icon": "https://bazaar-vendor.s3.eu-north-1.amazonaws.com/alarm-1706032826924.png",
+    "image": null,
+    "title": "365 Days",
+    "description": "We offer competitive prices on our 100 million plus product any range.",
+    "createdAt": "2025-01-02T20:46:56.937Z",
+    "updatedAt": "2025-07-02T17:12:33.866Z"
+  },
+  {
+    "id": "6776fb40d984ac9e55c8501f",
+    "icon": "https://bazaar-vendor.s3.eu-north-1.amazonaws.com/money-gurrenty-1706032467525.png",
+    "image": null,
+    "title": "Money Guarantee",
+    "description": "We offer competitive prices on our 100 million plus product any range.",
+    "createdAt": "2025-01-02T20:46:56.937Z",
+    "updatedAt": "2025-07-02T17:12:34.565Z"
+  },
+  {
+    "id": "6776fb40d984ac9e55c8501d",
+    "icon": "https://bazaar-vendor.s3.eu-north-1.amazonaws.com/payment-1706032854632.png",
+    "image": null,
+    "title": "Payment",
+    "description": "We offer competitive prices on our 100 million plus product any range.",
+    "createdAt": "2025-01-02T20:46:56.937Z",
+    "updatedAt": "2025-07-02T17:12:34.942Z"
+  },
+  {
+    "id": "6776fb40d984ac9e55c85020",
+    "icon": "https://bazaar-vendor.s3.eu-north-1.amazonaws.com/truck-1706032488196.png",
+    "image": null,
+    "title": "Fast Delivery",
+    "description": "We offer competitive prices on our 100 million plus product any range.",
+    "createdAt": "2025-01-02T20:46:56.937Z",
+    "updatedAt": "2025-07-02T17:12:35.630Z"
+  }
+]

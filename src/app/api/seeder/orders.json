@@ -1,0 +1,53 @@
+[
+  {
+    "id": "67ae140d030666f7ca268292",
+    "orderId": "ORD-20250704-JISVMG",
+    "totalAmount": 249,
+    "subTotal": 249,
+    "discount": null,
+    "deliveryFee": null,
+    "taxFee": null,
+    "userId": "67728c56af9c2b3bf643916f",
+    "deliveryAddressId": "678a4ca561ec7bb36884108d",
+    "shopId": "677ecfb4d01471157c9cba00",
+    "deliveredAt": null,
+    "isDelivered": false,
+    "status": "COMPLETE",
+    "createdAt": "2025-02-13T15:47:25.765Z",
+    "updatedAt": "2025-07-04T18:59:28.009Z"
+  },
+  {
+    "id": "67ae149b030666f7ca268297",
+    "orderId": "ORD-20250704-4EPTN5",
+    "totalAmount": 249,
+    "subTotal": 249,
+    "discount": null,
+    "deliveryFee": null,
+    "taxFee": null,
+    "userId": "67728c56af9c2b3bf643916f",
+    "deliveryAddressId": "678a4ca561ec7bb36884108f",
+    "shopId": "677ecfb4d01471157c9cba00",
+    "deliveredAt": null,
+    "isDelivered": false,
+    "status": "PROCESSING",
+    "createdAt": "2025-02-13T15:49:47.549Z",
+    "updatedAt": "2025-07-04T18:59:28.350Z"
+  },
+  {
+    "id": "67ae16f0030666f7ca26829d",
+    "orderId": "ORD-20250704-P7R9WX",
+    "totalAmount": 249,
+    "subTotal": 249,
+    "discount": null,
+    "deliveryFee": null,
+    "taxFee": null,
+    "userId": "67728c56af9c2b3bf643916f",
+    "deliveryAddressId": "678a4ca561ec7bb36884108f",
+    "shopId": "677ecfb4d01471157c9cba00",
+    "deliveredAt": "2025-02-13T16:13:43.869Z",
+    "isDelivered": true,
+    "status": "DELIVERED",
+    "createdAt": "2025-02-13T15:59:44.677Z",
+    "updatedAt": "2025-07-04T18:59:28.671Z"
+  }
+]

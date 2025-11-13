@@ -1,0 +1,19 @@
+[
+  {
+    "id": "687803c0e858979eee2f4d53",
+    "name": "Featured Categories",
+    "slug": "featured-categories",
+    "categoryIDs": [
+      "676efdbd712d2bada757fa8b",
+      "676efdbd712d2bada757fa8c",
+      "676efdbd712d2bada757fa8d",
+      "676efdbd712d2bada757fa8f",
+      "676efdbd712d2bada757fa90",
+      "676efdbd712d2bada757fa91",
+      "676efdbd712d2bada757fa92",
+      "676efdbd712d2bada757fa93"
+    ],
+    "createdAt": "2025-07-16T19:55:44.428Z",
+    "updatedAt": "2025-07-16T19:55:44.428Z"
+  }
+]

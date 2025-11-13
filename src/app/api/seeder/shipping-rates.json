@@ -1,0 +1,34 @@
+[
+  {
+    "id": "6894d7c72083df7f6549f5e3",
+    "rate": 10,
+    "shippingMethodId": "6894d7c72083df7f6549f5e2",
+    "shippingZoneId": null,
+    "createdAt": "2025-08-07T16:43:51.292Z",
+    "updatedAt": "2025-08-07T16:43:51.292Z"
+  },
+  {
+    "id": "6894d7d52083df7f6549f5e5",
+    "rate": 15,
+    "shippingMethodId": "6894d7d52083df7f6549f5e4",
+    "shippingZoneId": null,
+    "createdAt": "2025-08-07T16:44:05.923Z",
+    "updatedAt": "2025-08-07T16:44:05.923Z"
+  },
+  {
+    "id": "689501fad66d80bc1e0c2588",
+    "rate": 15,
+    "shippingMethodId": "6894d7d52083df7f6549f5e4",
+    "shippingZoneId": "689370fe81e6524538bc1fa4",
+    "createdAt": "2025-08-07T19:43:54.417Z",
+    "updatedAt": "2025-08-07T19:43:54.417Z"
+  },
+  {
+    "id": "68950209d66d80bc1e0c2589",
+    "rate": 20,
+    "shippingMethodId": "6894d7d52083df7f6549f5e4",
+    "shippingZoneId": "6893713b81e6524538bc1fa5",
+    "createdAt": "2025-08-07T19:44:09.784Z",
+    "updatedAt": "2025-08-07T19:44:09.784Z"
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "67727ecaced63082984ab465",
+    "name": "Liter",
+    "slug": "liter",
+    "variantIDs": [],
+    "productIDs": ["67bf14daacdbf7be8f47366a", "67bf1a5aacdbf7be8f47366b"],
+    "updatedAt": "2024-12-30T11:14:37.335Z",
+    "createdAt": "2024-12-30T11:14:37.335Z"
+  },
+  {
+    "id": "67727ecaced63082984ab464",
+    "name": "Color",
+    "slug": "color",
+    "variantIDs": [],
+    "productIDs": [
+      "6779791d039e495d8acf0587",
+      "6780ecaf0d2f5001ff77a64f",
+      "678106190d2f5001ff77a659",
+      "677297f4af9c2b3bf6439179",
+      "677297f4af9c2b3bf6439173",
+      "677297f4af9c2b3bf6439178",
+      "677297f4af9c2b3bf6439174",
+      "677297f4af9c2b3bf6439175",
+      "677297f4af9c2b3bf6439176",
+      "677297f4af9c2b3bf6439177",
+      "677297f4af9c2b3bf6439172",
+      "6781071f0d2f5001ff77a663",
+      "6864308aa580d6002df4c9f5",
+      "6781071f0d2f5001ff77a664"
+    ],
+    "updatedAt": "2024-12-30T11:14:37.335Z",
+    "createdAt": "2024-12-30T11:14:37.335Z"
+  },
+  {
+    "id": "67727ecaced63082984ab463",
+    "name": "Size",
+    "slug": "size",
+    "variantIDs": [],
+    "productIDs": ["6779791d039e495d8acf0587", "6780ecaf0d2f5001ff77a64f"],
+    "updatedAt": "2024-12-30T11:14:37.335Z",
+    "createdAt": "2024-12-30T11:14:37.335Z"
+  },
+  {
+    "id": "67727ecaced63082984ab462",
+    "name": "Storage",
+    "slug": "storage",
+    "variantIDs": [],
+    "productIDs": [],
+    "updatedAt": "2024-12-30T11:14:37.335Z",
+    "createdAt": "2024-12-30T11:14:37.335Z"
+  }
+]

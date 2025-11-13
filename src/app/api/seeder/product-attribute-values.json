@@ -1,0 +1,153 @@
+[
+  {
+    "id": "67728184ced63082984ab468",
+    "value": "blue",
+    "attributeId": "67727ecaced63082984ab464",
+    "variantIDs": [],
+    "productIDs": [
+      "6779791d039e495d8acf0587",
+      "6780ecaf0d2f5001ff77a64f",
+      "678106190d2f5001ff77a659",
+      "677297f4af9c2b3bf6439179",
+      "677297f4af9c2b3bf6439178",
+      "677297f4af9c2b3bf6439175",
+      "677297f4af9c2b3bf6439176",
+      "677297f4af9c2b3bf6439177",
+      "677297f4af9c2b3bf6439172",
+      "6781071f0d2f5001ff77a663",
+      "6864308aa580d6002df4c9f5",
+      "6781071f0d2f5001ff77a664"
+    ],
+    "updatedAt": "2024-12-30T11:18:28.741Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab471",
+    "value": "4/64GB",
+    "attributeId": "67727ecaced63082984ab462",
+    "variantIDs": [],
+    "productIDs": [],
+    "updatedAt": "2024-12-31T14:36:04.165Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab46d",
+    "value": "S",
+    "attributeId": "67727ecaced63082984ab463",
+    "variantIDs": [],
+    "productIDs": ["6779791d039e495d8acf0587", "6780ecaf0d2f5001ff77a64f"],
+    "updatedAt": "2024-12-30T11:18:28.741Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab46e",
+    "value": "3/64GB",
+    "attributeId": "67727ecaced63082984ab462",
+    "variantIDs": [],
+    "productIDs": [],
+    "updatedAt": "2024-12-31T14:36:04.162Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab46b",
+    "value": "XL",
+    "attributeId": "67727ecaced63082984ab463",
+    "variantIDs": [],
+    "productIDs": ["6779791d039e495d8acf0587", "6780ecaf0d2f5001ff77a64f"],
+    "updatedAt": "2024-12-30T11:18:28.741Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab46a",
+    "value": "M",
+    "attributeId": "67727ecaced63082984ab463",
+    "variantIDs": [],
+    "productIDs": ["6780ecaf0d2f5001ff77a64f"],
+    "updatedAt": "2024-12-30T11:18:28.741Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab46f",
+    "value": "3/128GB",
+    "attributeId": "67727ecaced63082984ab462",
+    "variantIDs": [],
+    "productIDs": [],
+    "updatedAt": "2024-12-31T14:36:04.497Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab473",
+    "value": "2 Liter",
+    "attributeId": "67727ecaced63082984ab465",
+    "variantIDs": [],
+    "productIDs": [],
+    "updatedAt": "2024-12-30T11:18:28.741Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab469",
+    "value": "L",
+    "attributeId": "67727ecaced63082984ab463",
+    "variantIDs": [],
+    "productIDs": [],
+    "updatedAt": "2024-12-30T11:18:28.741Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab470",
+    "value": "4/128GB",
+    "attributeId": "67727ecaced63082984ab462",
+    "variantIDs": [],
+    "productIDs": [],
+    "updatedAt": "2024-12-31T14:36:04.163Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab472",
+    "value": "1 Liter",
+    "attributeId": "67727ecaced63082984ab465",
+    "variantIDs": [],
+    "productIDs": [],
+    "updatedAt": "2024-12-30T11:18:28.741Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab466",
+    "value": "red",
+    "attributeId": "67727ecaced63082984ab464",
+    "variantIDs": [],
+    "productIDs": [
+      "678106190d2f5001ff77a659",
+      "677297f4af9c2b3bf6439179",
+      "677297f4af9c2b3bf6439173",
+      "677297f4af9c2b3bf6439178",
+      "677297f4af9c2b3bf6439174",
+      "677297f4af9c2b3bf6439175",
+      "6781071f0d2f5001ff77a664",
+      "677297f4af9c2b3bf6439177",
+      "677297f4af9c2b3bf6439172",
+      "6781071f0d2f5001ff77a663",
+      "6864308aa580d6002df4c9f5"
+    ],
+    "updatedAt": "2024-12-30T11:18:28.741Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab46c",
+    "value": "XXL",
+    "attributeId": "67727ecaced63082984ab463",
+    "variantIDs": [],
+    "productIDs": [],
+    "updatedAt": "2024-12-30T11:18:28.741Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  },
+  {
+    "id": "67728184ced63082984ab474",
+    "value": "3 Liter",
+    "attributeId": "67727ecaced63082984ab465",
+    "variantIDs": [],
+    "productIDs": ["67bf14daacdbf7be8f47366a", "67bf1a5aacdbf7be8f47366b"],
+    "updatedAt": "2024-12-30T11:18:28.741Z",
+    "createdAt": "2024-12-30T11:18:28.741Z"
+  }
+]

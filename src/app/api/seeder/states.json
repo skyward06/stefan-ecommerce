@@ -1,0 +1,23 @@
+[
+  {
+    "id": "688d172ca60f476f076222ac",
+    "name": "Dhaka",
+    "countryId": "688ce2eba60f476f076222ab",
+    "createdAt": "2025-08-01T19:36:12.399Z",
+    "updatedAt": "2025-08-05T19:13:41.238Z"
+  },
+  {
+    "id": "688d1839a60f476f076222ad",
+    "name": "Chattogram",
+    "countryId": "688ce2eba60f476f076222ab",
+    "createdAt": "2025-08-01T19:40:41.881Z",
+    "updatedAt": "2025-08-04T18:26:18.714Z"
+  },
+  {
+    "id": "688d1843a60f476f076222ae",
+    "name": "Sylhet",
+    "countryId": "688ce2eba60f476f076222ab",
+    "createdAt": "2025-08-01T19:40:51.166Z",
+    "updatedAt": "2025-08-01T19:40:51.166Z"
+  }
+]

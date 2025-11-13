@@ -1,0 +1,149 @@
+[
+  {
+    "id": "67766cc64f89ac68133557c1",
+    "name": "about-footer",
+    "value": "[{\"name\":\"Career\",\"link\":\"/\"},{\"name\":\"Our Stores\",\"link\":\"/\"},{\"name\":\"Our Services\",\"link\":\"/\"},{\"name\":\"Terms & Conditions\",\"link\":\"/\"},{\"name\":\"Privacy Policy\",\"link\":\"/\"}]",
+    "createdAt": "2025-01-02T10:39:02.419Z",
+    "updatedAt": "2025-02-04T14:22:49.672Z"
+  },
+  {
+    "id": "6776708b4f89ac68133557c2",
+    "name": "customer-care-footer",
+    "value": "[{\"name\":\"Help Center\",\"link\":\"/\"},{\"name\":\"Track You Orders\",\"link\":\"/\"},{\"name\":\"Corporate & Bulk Purchasing\",\"link\":\"/\"},{\"name\":\"Returns & Refunds\",\"link\":\"/\"}]",
+    "createdAt": "2025-01-02T10:55:07.460Z",
+    "updatedAt": "2025-02-04T14:26:38.328Z"
+  },
+  {
+    "id": "677674404f89ac68133557c3",
+    "name": "contact-footer",
+    "value": "{\"email\":\"uilib.help@gmail.com\",\"phone\":\"+1 1123 456 780\",\"address\":\"70 Washington Square South, New York, NY 10012, United States\"}",
+    "createdAt": "2025-01-02T11:10:56.437Z",
+    "updatedAt": "2025-01-27T13:05:48.739Z"
+  },
+  {
+    "id": "6776826fae0bc1d44d3d463b",
+    "name": "footer-info",
+    "value": "{\"logo\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/logo-1719935020075.svg\",\"description\":\"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Auctor libero id et, in gravida. Sit diam duis mauris nulla cursus. Erat et lectus vel ut sollicitudin elit at amet.\"}",
+    "createdAt": "2025-01-02T12:11:27.983Z",
+    "updatedAt": "2025-07-02T17:46:17.349Z"
+  },
+  {
+    "id": "6776ffa4bbc758279bad8edf",
+    "name": "info-header",
+    "value": "{\"logo\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/logo2-1706040607194.svg\",\"helpline\":\"Free Express Shipping\",\"badgeText\":\"HOT\",\"showBadge\":true}",
+    "createdAt": "2025-01-02T21:05:40.552Z",
+    "updatedAt": "2025-07-02T17:21:51.105Z"
+  },
+  {
+    "id": "68700f580812d5f0350d4f7d",
+    "name": "header-navigation",
+    "value": "[{\"id\":\"686e9cf5aac6b97713400f21\",\"name\":\"Home\",\"url\":\"/\",\"children\":[]},{\"id\":\"686e9cf5aac6b97713400f22\",\"name\":\"Products\",\"url\":\"/products\",\"children\":[]},{\"id\":\"686e9cf5aac6b97713400f23\",\"name\":\"Shops\",\"url\":\"/shops\",\"children\":[]},{\"id\":\"686e9cf5aac6b97713400f24\",\"name\":\"User Account\",\"url\":\"#\",\"children\":[{\"id\":\"686ea195aac6b97713400f27\",\"name\":\"Orders\",\"url\":\"/dashboard/orders\",\"children\":[]},{\"id\":\"686ea195aac6b97713400f28\",\"name\":\"Profile\",\"url\":\"/dashboard/profile\",\"children\":[]},{\"id\":\"686ea195aac6b97713400f29\",\"name\":\"Addresses\",\"url\":\"/dashboard/address\",\"children\":[]}]},{\"id\":\"686e9cf5aac6b97713400f25\",\"name\":\"Vendor\",\"url\":\"#\",\"children\":[{\"id\":\"686ea195aac6b97713400f2a\",\"name\":\"Dashboard\",\"url\":\"/vendor/dashboard\",\"children\":[]},{\"id\":\"686ea195aac6b97713400f2b\",\"name\":\"Products\",\"url\":\"/vendor/products\",\"children\":[]}]},{\"id\":\"686e9cf5aac6b97713400f26\",\"name\":\"Admin\",\"url\":\"#\",\"children\":[{\"id\":\"686ea195aac6b97713400f2c\",\"name\":\"Dashboard\",\"url\":\"/admin/dashboard\",\"children\":[]},{\"id\":\"686ea195aac6b97713400f2d\",\"name\":\"Products\",\"url\":\"/admin/products\",\"children\":[]}]}]",
+    "createdAt": "2025-07-10T19:07:04.951Z",
+    "updatedAt": "2025-07-10T19:07:04.951Z"
+  },
+  {
+    "id": "68750832f158a72c72bd0277",
+    "name": "offers-settings",
+    "value": "{\"offer1\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/banner-1-1719415993590.png\",\"offer2\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/banner-2-1719416634366.png\"}",
+    "createdAt": "2025-07-14T13:37:54.107Z",
+    "updatedAt": "2025-07-14T13:37:54.107Z"
+  },
+  {
+    "id": "68751e570aa80d6e0d985458",
+    "name": "hero-settings",
+    "value": "[{\"id\":\"1752505563856\",\"link\":\"/\",\"title\":\"50% Off For Your First Shopping\",\"image\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/nike-black-1752505933125.png\",\"description\":\"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis lobortis consequat eu, quam etiam at quis ut convalliss.\"},{\"id\":\"1752507221060\",\"link\":\"/\",\"title\":\"50% Off For Your First Shopping\",\"image\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/nike-black-1752507239735.png\",\"description\":\"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis lobortis consequat eu, quam etiam at quis ut convalliss.\"}]",
+    "createdAt": "2025-07-14T15:12:23.224Z",
+    "updatedAt": "2025-07-14T15:34:09.743Z"
+  },
+  {
+    "id": "687a61efb2e4920e0fcc01b3",
+    "name": "seo-settings",
+    "value": "{\"title\":\"Bazaar Next.js E-commerce solution\",\"description\":\"Bazaar is a Next.js E-commerce template. Build SEO friendly Online store, delivery app and Multi vendor store\",\"author\":\"UI LIB\",\"keywords\":\"e-commerce, next.js, multivendor\"}",
+    "createdAt": "2025-07-18T15:02:07.555Z",
+    "updatedAt": "2025-07-18T15:02:07.555Z"
+  },
+  {
+    "id": "687e20497ccd3e478d59c20f",
+    "name": "topbar-settings",
+    "value": "{\"helpline\":\"Free Express Shipping\",\"badgeText\":\"HOT\",\"showBadge\":true,\"linkText\":\"Help & Support\",\"linkUrl\":\"/\"}",
+    "createdAt": "2025-07-21T11:11:05.062Z",
+    "updatedAt": "2025-09-16T20:20:54.085Z"
+  },
+  {
+    "id": "687e20497ccd3e478d59c210",
+    "name": "general-settings",
+    "value": "{\"favicon\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/bazaar-black-sm-1753090857264.svg\",\"logo\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/logo2-1753046679021.svg\",\"siteName\":\"Bazaar\",\"homepageTitle\":\"Bazaar | Next.js E-commerce solution\",\"homepageDescription\":\"Bazaar is a Next.js E-commerce template. Build SEO friendly Online store, delivery app and Multi vendor store\",\"homepageKeywords\":\"e-commerce, next.js, multivendor\",\"openGraphImage\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/images-1753112450609.jpeg\"}",
+    "createdAt": "2025-07-21T11:11:05.062Z",
+    "updatedAt": "2025-09-09T15:43:28.876Z"
+  },
+  {
+    "id": "687f77eb08cb01057e5bbaf7",
+    "name": "bottom-banner",
+    "value": "{\"title\":\"Build Your Own Youtube Studio Save Upto 70%\",\"description\":\"Everything you need to create your youtube studio\",\"image\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/bg-gradient-1744122358157-1752686471879.png\",\"link\":\"http://localhost:3000/products/search\",\"linkText\":\"Discover Equipment\"}",
+    "createdAt": "2025-07-22T11:37:15.476Z",
+    "updatedAt": "2025-07-22T11:37:15.476Z"
+  },
+  {
+    "id": "687f785708cb01057e5bbaf8",
+    "name": "widget-banner-3",
+    "value": "{\"title\":\"Samsung Smart Watch Pro\",\"description\":\"The Samsung Smart Watch A8 WiFi Gray is a mid-range watch\",\"image\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/banner-61-1744205913599-1752686264967.webp\",\"link\":\"http://localhost:3000/products/search\",\"linkText\":\"SHOP NOW\"}",
+    "createdAt": "2025-07-22T11:39:03.976Z",
+    "updatedAt": "2025-07-22T11:39:03.976Z"
+  },
+  {
+    "id": "687f786808cb01057e5bbaf9",
+    "name": "widget-banner-4",
+    "value": "{\"title\":\"Waterproof JBL Speaker\",\"description\":\"Rock out with powerful JBL Pro Sound that deliver clean\",\"image\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/banner-62-1744206393439-1752686273970.webp\",\"link\":\"http://localhost:3000/products/search\",\"linkText\":\"SHOP NOW\"}",
+    "createdAt": "2025-07-22T11:39:20.270Z",
+    "updatedAt": "2025-07-22T11:39:20.270Z"
+  },
+  {
+    "id": "687f787f08cb01057e5bbafa",
+    "name": "widget-banner-2",
+    "value": "{\"title\":\"Minimal Earbuds\",\"description\":\"\",\"image\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/banner-60-1744130698928-1752686231843.webp\",\"link\":\"http://localhost:3000/products/search\",\"linkText\":\"Shop Now\"}",
+    "createdAt": "2025-07-22T11:39:43.687Z",
+    "updatedAt": "2025-07-22T11:39:43.687Z"
+  },
+  {
+    "id": "687f789708cb01057e5bbafb",
+    "name": "widget-banner-1",
+    "value": "{\"offer\":\"SAVE 60% OFF\",\"title\":\"Super Friendly Gadget Store\",\"description\":\"$23.99\",\"image\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/banner-59-1744129671633-1752684876974.webp\",\"link\":\"http://localhost:3000/products/search\",\"linkText\":\"Shop Now\"}",
+    "createdAt": "2025-07-22T11:40:07.096Z",
+    "updatedAt": "2025-07-22T11:40:07.096Z"
+  },
+  {
+    "id": "687f78b108cb01057e5bbafc",
+    "name": "hero-banner-5",
+    "value": "{\"title\":\"New Arrival\",\"description\":\"Fujifilm Instant Camera For Portrait\",\"image\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/banner-65-1744208075324-1752683269303.webp\",\"link\":\"https://bazaar-gadget-ssg.vercel.app/products/search\"}",
+    "createdAt": "2025-07-22T11:40:33.010Z",
+    "updatedAt": "2025-07-22T11:40:33.010Z"
+  },
+  {
+    "id": "687f78cf08cb01057e5bbafd",
+    "name": "hero-banner-3",
+    "value": "{\"title\":\"New Arrival\",\"description\":\"Apple AirPods Max Space Orange\",\"image\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/banner-63-1744206909419-1752683241537.webp\",\"link\":\"https://bazaar-gadget-ssg.vercel.app/products/search\"}",
+    "createdAt": "2025-07-22T11:41:03.022Z",
+    "updatedAt": "2025-07-22T11:41:03.022Z"
+  },
+  {
+    "id": "687f78e808cb01057e5bbafe",
+    "name": "hero-banner-2",
+    "value": "{\"offer\":\"Starting At Only $699\",\"title\":\"Waterproof JBL Speaker\",\"description\":\"Rock out with powerful JBL Pro Sound that deliver clean\",\"image\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/banner-62-1744206393439-1752683227931.webp\",\"link\":\"https://bazaar-gadget-ssg.vercel.app/products/search\",\"linkText\":\"SHOP NOW\"}",
+    "createdAt": "2025-07-22T11:41:28.071Z",
+    "updatedAt": "2025-07-22T11:41:28.071Z"
+  },
+  {
+    "id": "687f78fd08cb01057e5bbaff",
+    "name": "hero-banner-4",
+    "value": "{\"offer\":\"Grab 50% Offer!\",\"title\":\"JBL Live Over Ear Headphone\",\"description\":\"Wirelesses stream high-quality sound even at lower bit rates\",\"image\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/banner-64-1744207878374-1752683257357.webp\",\"link\":\"https://bazaar-gadget-ssg.vercel.app/products/search\",\"linkText\":\"SHOP NOW\"}",
+    "createdAt": "2025-07-22T11:41:49.029Z",
+    "updatedAt": "2025-07-22T11:41:49.029Z"
+  },
+  {
+    "id": "687f792808cb01057e5bbb00",
+    "name": "hero-banner-1",
+    "value": "{\"offer\":\"Starting At Only $699\",\"title\":\"Samsung Smart Watch Pro\",\"description\":\"The Samsung Smart Watch A8 WiFi Gray is a mid-range watch\",\"image\":\"https://bazaar-vendor.s3.eu-north-1.amazonaws.com/banner-61-1744205913599-1752683211881.webp\",\"link\":\"https://bazaar-gadget-ssg.vercel.app/products/search\",\"linkText\":\"SHOP NOW\"}",
+    "createdAt": "2025-07-22T11:42:32.013Z",
+    "updatedAt": "2025-07-22T11:42:32.013Z"
+  }
+]

@@ -1,0 +1,740 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum UserRole {
+  CUSTOMER
+  SELLER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING // Order placed but payment not confirmed
+  COMPLETE // Payment confirmed, order being processed
+  PROCESSING // Order is being prepared/packaged
+  SHIPPED // Order has been shipped
+  OUT_FOR_DELIVERY // Order is out for delivery
+  CANCELLED // Order cancelled
+  DELIVERED // Order successfully delivered
+  RETURNED // Order returned by customer
+  REFUNDED // Order refunded
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  UNPAID
+  FAILED
+  CANCELLED
+  REFUNDED
+  CASH_ON_DELIVERY
+}
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+  STRIPE
+  PAYPAL
+}
+
+enum ShopStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PayoutStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum PayoutMethod {
+  STRIPE
+  PAYPAL
+  CASH
+  BANK_TRANSFER
+}
+
+enum TransactionStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+enum CommissionType {
+  PERCENTAGE
+  FIXED_AMOUNT
+}
+
+model User {
+  id            String         @id @default(auto()) @map("_id") @db.ObjectId
+  firstName     String
+  lastName      String
+  email         String         @unique
+  role          UserRole       @default(CUSTOMER)
+  password      String?
+  phone         String?
+  bio           String?
+  image         String?
+  isVerified    Boolean        @default(false)
+  emailVerified DateTime?
+  lastLogin     DateTime?
+  dateOfBirth   DateTime?
+  updatedAt     DateTime       @updatedAt
+  createdAt     DateTime       @default(now())
+  shops         Shop?
+  carts         Cart[]
+  orders        Order[]
+  reviews       Review[]
+  accounts      Account[]
+  products      Product[]
+  addresses     Address[]
+  passwordReset PasswordReset?
+
+  @@map("users")
+}
+
+model Account {
+  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String   @db.ObjectId
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?  @db.String
+  access_token      String?  @db.String
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?  @db.String
+  session_state     String?
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  updatedAt         DateTime @updatedAt
+  createdAt         DateTime @default(now())
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model VerificationToken {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model PasswordReset {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  token     String   @unique
+  expires   DateTime
+  userId    String   @unique @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([expires])
+  @@map("password_resets")
+}
+
+model Category {
+  id               String               @id @default(auto()) @map("_id") @db.ObjectId
+  name             String               @unique
+  slug             String               @unique
+  icon             String?
+  image            String?
+  coverImage       String?
+  openGraphImage   String?
+  level            Int                  @default(0)
+  collectionIDs    String[]             @db.ObjectId
+  collections      CategoryCollection[] @relation(fields: [collectionIDs], references: [id])
+  parentCategoryId String?              @db.ObjectId
+  parentCategory   Category?            @relation("ParentChild", fields: [parentCategoryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  childCategories  Category[]           @relation("ParentChild")
+  isFeatured       Boolean              @default(false)
+  isNew            Boolean              @default(false)
+  brands           Brand[]
+  products         Product[]
+  updatedAt        DateTime             @updatedAt
+  createdAt        DateTime             @default(now())
+
+  @@map("categories")
+}
+
+model Brand {
+  id         String    @id @default(auto()) @map("_id") @db.ObjectId
+  name       String    @unique
+  slug       String    @unique
+  categoryId String?   @db.ObjectId
+  category   Category? @relation(fields: [categoryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+  logo       String?
+  image      String?
+  isFeatured Boolean   @default(false)
+  isNew      Boolean   @default(false)
+  products   Product[]
+  updatedAt  DateTime  @updatedAt
+  createdAt  DateTime  @default(now())
+
+  @@map("brands")
+}
+
+model ProductAttribute {
+  id         String                  @id @default(auto()) @map("_id") @db.ObjectId
+  name       String
+  slug       String                  @unique
+  values     ProductAttributeValue[]
+  variantIDs String[]                @db.ObjectId
+  variants   ProductVariant[]        @relation(fields: [variantIDs], references: [id])
+  productIDs String[]                @db.ObjectId
+  products   Product[]               @relation(fields: [productIDs], references: [id])
+  updatedAt  DateTime                @updatedAt
+  createdAt  DateTime                @default(now())
+
+  @@map("product_attributes")
+}
+
+model ProductAttributeValue {
+  id          String           @id @default(auto()) @map("_id") @db.ObjectId
+  value       String           @unique
+  attributeId String           @db.ObjectId
+  attribute   ProductAttribute @relation(fields: [attributeId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  variantIDs  String[]         @db.ObjectId
+  variants    ProductVariant[] @relation(fields: [variantIDs], references: [id])
+  productIDs  String[]         @db.ObjectId
+  products    Product[]        @relation(fields: [productIDs], references: [id])
+  updatedAt   DateTime         @updatedAt
+  createdAt   DateTime         @default(now())
+
+  @@map("product_attribute_values")
+}
+
+model ProductVariant {
+  id                String                  @id @default(auto()) @map("_id") @db.ObjectId
+  name              String
+  price             Float
+  sku               String
+  productId         String                  @db.ObjectId
+  product           Product                 @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  quantity          Int                     @default(1)
+  cartItems         CartItem[]
+  orderItems        OrderItem[]
+  attributeIDs      String[]                @db.ObjectId
+  attributes        ProductAttribute[]      @relation(fields: [attributeIDs], references: [id])
+  attributeValueIDs String[]                @db.ObjectId
+  attributeValues   ProductAttributeValue[] @relation(fields: [attributeValueIDs], references: [id])
+  createdAt         DateTime                @default(now())
+  updatedAt         DateTime                @updatedAt
+
+  @@map("product_variants")
+}
+
+model Product {
+  id                String                  @id @default(auto()) @map("_id") @db.ObjectId
+  name              String
+  slug              String                  @unique
+  price             Float
+  salePrice         Float?
+  discount          Float?
+  unit              String? // Pc | Liter |Kg
+  thumbnail         String?
+  images            String[]                @default([])
+  quantity          Int?
+  sku               String?
+  description       String                  @db.String
+  shortDescription  String?                 @db.String
+  seoTitle          String?
+  seoDescription    String?
+  seoKeywords       String?
+  userId            String                  @db.ObjectId
+  user              User                    @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  brandId           String?                 @db.ObjectId
+  brand             Brand?                  @relation(fields: [brandId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  categoryId        String?                 @db.ObjectId
+  category          Category?               @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  shopId            String?                 @db.ObjectId
+  shop              Shop?                   @relation(fields: [shopId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  manufacturerId    String?                 @db.ObjectId
+  manufacturer      Manufacturer?           @relation(fields: [manufacturerId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  rating            Float                   @default(0)
+  flashDeals        Boolean                 @default(false)
+  isPublished       Boolean                 @default(true)
+  isFeatured        Boolean                 @default(false)
+  isNew             Boolean                 @default(false)
+  reviews           Review[]
+  cartItems         CartItem[]
+  orderItems        OrderItem[]
+  variants          ProductVariant[]
+  attributeIDs      String[]                @db.ObjectId
+  attributes        ProductAttribute[]      @relation(fields: [attributeIDs], references: [id])
+  attributeValueIDs String[]                @db.ObjectId
+  attributeValues   ProductAttributeValue[] @relation(fields: [attributeValueIDs], references: [id])
+  collectionIDs     String[]                @db.ObjectId
+  collections       Collection[]            @relation(fields: [collectionIDs], references: [id])
+  createdAt         DateTime                @default(now())
+  updatedAt         DateTime                @updatedAt
+
+  @@map("products")
+}
+
+model Collection {
+  id         String    @id @default(auto()) @map("_id") @db.ObjectId
+  name       String
+  slug       String    @unique
+  productIDs String[]  @db.ObjectId
+  products   Product[] @relation(fields: [productIDs], references: [id])
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@map("collections")
+}
+
+model CategoryCollection {
+  id          String     @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  slug        String     @unique
+  categoryIDs String[]   @db.ObjectId
+  categories  Category[] @relation(fields: [categoryIDs], references: [id])
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@map("category_collections")
+}
+
+model Shop {
+  id                String             @id @default(auto()) @map("_id") @db.ObjectId
+  name              String
+  slug              String             @unique
+  description       String?            @db.String
+  logo              String?
+  coverImage        String?
+  address           String             @db.String
+  phone             String?
+  email             String?
+  website           String?
+  status            ShopStatus         @default(PENDING)
+  twitterUrl        String?
+  youtubeUrl        String?
+  facebookUrl       String?
+  instagramUrl      String?
+  seoTitle          String?
+  seoDescription    String?
+  isAdminShop       Boolean            @default(false)
+  seoKeywords       String?
+  userId            String             @unique @db.ObjectId
+  user              User               @relation(fields: [userId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  stripeUserId      String? // Stripe Connect account ID
+  paypalEmail       String? // PayPal business email
+  commissionConfigs CommissionConfig[]
+  products          Product[]
+  orders            Order[]
+  payouts           Payout[]
+  payments          Payment[]
+  ordersItems       OrderItem[]
+  sellerBalance     SellerBalance?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@map("shops")
+}
+
+model Address {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  stateId     String   @db.ObjectId
+  state       State    @relation(fields: [stateId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  countryId   String   @db.ObjectId
+  country     Country  @relation(fields: [countryId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  cityId      String   @db.ObjectId
+  city        City     @relation(fields: [cityId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  phone       String
+  addressLine String
+  userId      String   @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  orders      Order[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId, id])
+  @@index([userId, name])
+  @@map("addresses")
+}
+
+model OrderItem {
+  id        String          @id @default(auto()) @map("_id") @db.ObjectId
+  quantity  Int
+  price     Float
+  productId String          @db.ObjectId
+  product   Product         @relation(fields: [productId], references: [id])
+  variantId String?         @db.ObjectId
+  variant   ProductVariant? @relation(fields: [variantId], references: [id])
+  orderId   String?         @db.ObjectId
+  order     Order?          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  shopId    String?         @db.ObjectId
+  shop      Shop?           @relation(fields: [shopId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@index([productId])
+  @@map("order_items")
+}
+
+model Order {
+  id                String          @id @default(auto()) @map("_id") @db.ObjectId
+  orderId           String          @unique
+  totalAmount       Float // Total payable amount by the user
+  subTotal          Float // Total of items price without discount
+  discount          Float?
+  deliveryFee       Float?
+  taxFee            Float?
+  platformFee       Float?
+  userId            String          @db.ObjectId
+  user              User            @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  deliveryAddressId String          @db.ObjectId
+  deliveryAddress   Address         @relation(fields: [deliveryAddressId], references: [id], onDelete: Cascade)
+  shopId            String?         @db.ObjectId
+  shop              Shop?           @relation(fields: [shopId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  items             OrderItem[]
+  payment           Payment?
+  deliveredAt       DateTime?
+  shippingMethodId  String?         @db.ObjectId
+  shippingMethod    ShippingMethod? @relation(fields: [shippingMethodId], references: [id])
+  shippingRateId    String?         @db.ObjectId
+  shippingRate      ShippingRate?   @relation(fields: [shippingRateId], references: [id])
+  isCalculated      Boolean         @default(false)
+  isDelivered       Boolean         @default(false)
+  status            OrderStatus     @default(PENDING)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  @@index([userId, status])
+  @@index([shopId, status])
+  @@map("orders")
+}
+
+model Payment {
+  id              String        @id @default(auto()) @map("_id") @db.ObjectId
+  paymentMethod   PaymentMethod
+  status          PaymentStatus @default(PENDING)
+  amount          Float?
+  platformFee     Float?
+  transactionId   String? // External transaction ID
+  gatewayResponse Json? // Store gateway response
+  metadata        Json? // Additional payment data
+  orderId         String        @unique @db.ObjectId
+  order           Order         @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  shopId          String?       @db.ObjectId
+  shop            Shop?         @relation(fields: [shopId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  transactions    Transaction[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([orderId, status])
+  @@index([shopId, status])
+  @@map("payments")
+}
+
+model Transaction {
+  id              String            @id @default(auto()) @map("_id") @db.ObjectId
+  paymentId       String            @db.ObjectId
+  payment         Payment           @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  amount          Float
+  currency        String            @default("USD")
+  status          TransactionStatus @default(PENDING)
+  transactionId   String? // External transaction ID
+  gatewayResponse Json? // Store gateway response
+  metadata        Json? // Additional transaction data
+  paymentMethod   PaymentMethod
+  gatewayName     String // stripe, paypal, etc.
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([paymentId, status])
+  @@index([transactionId])
+  @@map("transactions")
+}
+
+model Payout {
+  id            String        @id @default(auto()) @map("_id") @db.ObjectId
+  shopId        String        @db.ObjectId
+  shop          Shop          @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  amount        Float
+  message       String?
+  payoutMethod  PayoutMethod?
+  transactionId String?
+  metadata      Json?
+  currency      String        @default("USD")
+  status        PayoutStatus  @default(PENDING)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([shopId, status])
+  @@map("payouts")
+}
+
+// model Payout {
+//   id              String       @id @default(auto()) @map("_id") @db.ObjectId
+//   paymentId       String       @db.ObjectId
+//   payment         Payment      @relation(fields: [paymentId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+//   shopId          String       @db.ObjectId
+//   shop            Shop         @relation(fields: [shopId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+//   platformFee     Float // Platform commission
+//   grossAmount     Float // Total amount before fees
+//   netAmount       Float // Final amount after fees
+//   currency        String       @default("USD")
+//   payoutMethod    PayoutMethod
+//   status          PayoutStatus @default(PENDING)
+//   transactionId   String? // External payout transaction ID
+//   gatewayResponse Json? // Store gateway response
+//   metadata        Json? // Additional payout data
+//   processedAt     DateTime?
+//   scheduledAt     DateTime?
+//   createdAt       DateTime     @default(now())
+//   updatedAt       DateTime     @updatedAt
+
+//   @@index([shopId, status])
+//   @@index([paymentId])
+//   @@map("payouts")
+// }
+
+model CommissionConfig {
+  id              String         @id @default(auto()) @map("_id") @db.ObjectId
+  shopId          String         @db.ObjectId
+  shop            Shop           @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  commissionType  CommissionType @default(PERCENTAGE)
+  commissionValue Float // Percentage or fixed amount
+  minAmount       Float? // Minimum order amount for commission
+  maxAmount       Float? // Maximum commission amount
+  isActive        Boolean        @default(true)
+  effectiveFrom   DateTime       @default(now())
+  effectiveTo     DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([shopId, isActive])
+  @@map("commission_configs")
+}
+
+model Review {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  rating    Int
+  comment   String   @db.String
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  productId String   @db.ObjectId
+  product   Product  @relation(fields: [productId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([productId])
+  @@map("reviews")
+}
+
+model SocialLink {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String   @unique
+  url       String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("social_links")
+}
+
+model Service {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  icon        String?
+  image       String?
+  title       String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("services")
+}
+
+model SiteSetting {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String   @unique
+  value     String   @db.String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+model Cart {
+  id        String     @id @default(auto()) @map("_id") @db.ObjectId
+  sessionId String     @unique
+  items     CartItem[]
+  userId    String?    @db.ObjectId
+  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@index([userId, sessionId])
+  @@map("carts")
+}
+
+model CartItem {
+  id        String          @id @default(auto()) @map("_id") @db.ObjectId
+  quantity  Int
+  price     Float
+  variantId String?         @db.ObjectId
+  variant   ProductVariant? @relation(fields: [variantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  productId String          @db.ObjectId
+  product   Product         @relation(fields: [productId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  cartId    String          @db.ObjectId
+  cart      Cart            @relation(fields: [cartId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@index([cartId, variantId, productId])
+  @@map("cart_items")
+}
+
+model Manufacturer {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  country   String
+  website   String?
+  email     String?
+  phone     String?
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([email])
+  @@map("manufacturers")
+}
+
+model Page {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  title          String
+  route          String
+  slug           String   @unique
+  content        String   @db.String
+  seoTitle       String?
+  seoDescription String?
+  metaKeywords   String?
+  isPublished    Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([isPublished])
+  @@map("pages")
+}
+
+model SellerBalance {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  shopId           String   @unique @db.ObjectId
+  shop             Shop     @relation(fields: [shopId], references: [id])
+  availableBalance Float    @default(0)
+  withdrawBalance  Float    @default(0)
+  netSales         Float    @default(0) // sum of all orders
+  netEarnings      Float    @default(0) // sum of all orders - commission
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("seller_balances")
+}
+
+model ShippingZone {
+  id                String           @id @default(auto()) @map("_id") @db.ObjectId
+  name              String
+  countryIds        String[]         @db.ObjectId
+  countries         Country[]        @relation(fields: [countryIds], references: [id])
+  stateIds          String[]         @db.ObjectId
+  states            State[]          @relation(fields: [stateIds], references: [id])
+  cityIds           String[]         @db.ObjectId
+  cities            City[]           @relation(fields: [cityIds], references: [id])
+  shippingMethodIds String[]         @db.ObjectId
+  shippingMethods   ShippingMethod[] @relation(fields: [shippingMethodIds], references: [id])
+  shippingRates     ShippingRate[]
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@index([cityIds])
+  @@map("shipping_zones")
+}
+
+model ShippingRate {
+  id               String         @id @default(auto()) @map("_id") @db.ObjectId
+  rate             Float
+  shippingMethodId String         @db.ObjectId
+  orders           Order[]
+  shippingMethod   ShippingMethod @relation(fields: [shippingMethodId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  shippingZoneId   String?        @db.ObjectId
+  shippingZone     ShippingZone?  @relation(fields: [shippingZoneId], references: [id])
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([shippingMethodId, shippingZoneId])
+  @@map("shipping_rates")
+}
+
+model ShippingMethod {
+  id              String         @id @default(auto()) @map("_id") @db.ObjectId
+  name            String
+  orders          Order[]
+  shippingZoneIds String[]       @db.ObjectId
+  shippingZones   ShippingZone[] @relation(fields: [shippingZoneIds], references: [id])
+  shippingRates   ShippingRate[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([shippingZoneIds])
+  @@map("shipping_methods")
+}
+
+model Country {
+  id              String         @id @default(auto()) @map("_id") @db.ObjectId
+  name            String         @unique
+  code            String         @unique
+  states          State[]
+  addresses       Address[]
+  shippingZones   ShippingZone[] @relation(fields: [shippingZoneIds], references: [id])
+  shippingZoneIds String[]       @db.ObjectId
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@map("countries")
+}
+
+model State {
+  id              String         @id @default(auto()) @map("_id") @db.ObjectId
+  name            String
+  cities          City[]
+  addresses       Address[]
+  countryId       String         @db.ObjectId
+  country         Country        @relation(fields: [countryId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  shippingZones   ShippingZone[] @relation(fields: [shippingZoneIds], references: [id])
+  shippingZoneIds String[]       @db.ObjectId
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@map("states")
+}
+
+model City {
+  id              String         @id @default(auto()) @map("_id") @db.ObjectId
+  name            String
+  zipCode         String?
+  stateId         String         @db.ObjectId
+  state           State          @relation(fields: [stateId], references: [id], onUpdate: Cascade, onDelete: Cascade)
+  shippingZones   ShippingZone[] @relation(fields: [shippingZoneIds], references: [id])
+  shippingZoneIds String[]       @db.ObjectId
+  addresses       Address[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@map("cities")
+}

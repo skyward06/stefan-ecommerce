@@ -1,0 +1,42 @@
+[
+  {
+    "id": "68936bdb81e6524538bc1fa1",
+    "name": "BD – Dhaka South Zone",
+    "countryIds": ["688ce2eba60f476f076222ab"],
+    "stateIds": ["688d172ca60f476f076222ac"],
+    "cityIds": ["688d1855a60f476f076222af"],
+    "shippingMethodIds": ["6894d7d52083df7f6549f5e4", "6894d7c72083df7f6549f5e2"],
+    "createdAt": "2025-08-06T14:51:07.065Z",
+    "updatedAt": "2025-08-13T18:48:41.952Z"
+  },
+  {
+    "id": "68936c3a81e6524538bc1fa2",
+    "name": "BD – Dhaka North Zone",
+    "countryIds": ["688ce2eba60f476f076222ab"],
+    "stateIds": ["688d172ca60f476f076222ac"],
+    "cityIds": ["688d1860a60f476f076222b0"],
+    "shippingMethodIds": ["6894d7d52083df7f6549f5e4", "6894d7c72083df7f6549f5e2"],
+    "createdAt": "2025-08-06T14:52:42.754Z",
+    "updatedAt": "2025-08-13T18:48:36.146Z"
+  },
+  {
+    "id": "689370fe81e6524538bc1fa4",
+    "name": "BD - Chattogram Hathazari Zone",
+    "countryIds": ["688ce2eba60f476f076222ab"],
+    "stateIds": ["688d1839a60f476f076222ad"],
+    "cityIds": ["68909e4f0cb94fb35fe383f6"],
+    "shippingMethodIds": ["6894d7c72083df7f6549f5e2", "6894d7d52083df7f6549f5e4"],
+    "createdAt": "2025-08-06T15:13:02.969Z",
+    "updatedAt": "2025-08-11T12:13:44.449Z"
+  },
+  {
+    "id": "6893713b81e6524538bc1fa5",
+    "name": "BD - Chattogram Raozan Zone",
+    "countryIds": ["688ce2eba60f476f076222ab"],
+    "stateIds": ["688d1839a60f476f076222ad"],
+    "cityIds": ["6890e38d0cb94fb35fe383fe"],
+    "shippingMethodIds": [],
+    "createdAt": "2025-08-06T15:14:03.646Z",
+    "updatedAt": "2025-08-06T18:09:04.751Z"
+  }
+]

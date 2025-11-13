@@ -1,0 +1,35 @@
+[
+  {
+    "id": "67ae140e030666f7ca268293",
+    "quantity": 1,
+    "price": 249,
+    "productId": "677297f4af9c2b3bf6439172",
+    "variantId": "679bd29bb7220df5a1f4d550",
+    "orderId": "67ae140d030666f7ca268292",
+    "shopId": "677ecfb4d01471157c9cba00",
+    "createdAt": "2025-02-13T15:47:25.765Z",
+    "updatedAt": "2025-02-13T15:47:25.765Z"
+  },
+  {
+    "id": "67ae149b030666f7ca268298",
+    "quantity": 1,
+    "price": 249,
+    "productId": "677297f4af9c2b3bf6439172",
+    "variantId": "679bd29bb7220df5a1f4d54f",
+    "orderId": "67ae149b030666f7ca268297",
+    "shopId": "677ecfb4d01471157c9cba00",
+    "createdAt": "2025-02-13T15:49:47.549Z",
+    "updatedAt": "2025-02-13T15:49:47.549Z"
+  },
+  {
+    "id": "67ae16f0030666f7ca26829e",
+    "quantity": 1,
+    "price": 249,
+    "productId": "677297f4af9c2b3bf6439172",
+    "variantId": "679bd29bb7220df5a1f4d54f",
+    "orderId": "67ae16f0030666f7ca26829d",
+    "shopId": "677ecfb4d01471157c9cba00",
+    "createdAt": "2025-02-13T15:59:44.677Z",
+    "updatedAt": "2025-02-13T15:59:44.677Z"
+  }
+]
