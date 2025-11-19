@@ -22,7 +22,7 @@ export default async function OrderConfirmation({ searchParams }: Props) {
       return notFound();
     }
 
-    await stripe.checkout.sessions.retrieve(sessionId);
+    // await stripe.checkout.sessions.retrieve(sessionId);
 
     return <OrderConfirmationPageView />;
   } catch (error) {

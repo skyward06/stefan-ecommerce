@@ -98,23 +98,24 @@ export class StripePaymentProcessor implements PaymentProcessor {
         }
       });
 
-      const session = await stripe.checkout.sessions.create({
-        mode: "payment",
-        line_items: lineItems,
-        customer_email: customerEmail,
-        payment_method_types: ["card"],
-        cancel_url: `${appConfig.domainUrl}/checkout`,
-        success_url: `${appConfig.domainUrl}/order-confirmation?sessionId={CHECKOUT_SESSION_ID}`,
-        metadata: {
-          userId,
-          orderId: order.id
-          // orderIds: JSON.stringify()
-        }
-      });
+      // const session = await stripe.checkout.sessions.create({
+      //   mode: "payment",
+      //   line_items: lineItems,
+      //   customer_email: customerEmail,
+      //   payment_method_types: ["card"],
+      //   cancel_url: `${appConfig.domainUrl}/checkout`,
+      //   success_url: `${appConfig.domainUrl}/order-confirmation?sessionId={CHECKOUT_SESSION_ID}`,
+      //   metadata: {
+      //     userId,
+      //     orderId: order.id
+      //     // orderIds: JSON.stringify()
+      //   }
+      // });
 
       return {
         success: true,
-        sessionUrl: session.url!
+        // sessionUrl: session.url!
+        sessionUrl: "session.url!"
       };
     } catch (error) {
       console.error("Stripe payment processing error:", error);
@@ -145,11 +146,11 @@ export class StripePaymentProcessor implements PaymentProcessor {
       const refundAmount = amount || payment.amount;
 
       // Create Stripe refund
-      const refund = await stripe.refunds.create({
-        payment_intent: transactionId,
-        amount: Math.round(refundAmount! * 100), // Convert to cents
-        metadata: { paymentId, orderId: payment.orderId }
-      });
+      // const refund = await stripe.refunds.create({
+      //   payment_intent: transactionId,
+      //   amount: Math.round(refundAmount! * 100), // Convert to cents
+      //   metadata: { paymentId, orderId: payment.orderId }
+      // });
 
       // Update payment and order status
       await prisma.$transaction([
@@ -165,7 +166,8 @@ export class StripePaymentProcessor implements PaymentProcessor {
 
       return {
         success: true,
-        refundId: refund.id,
+        // refundId: refund.id,
+        refundId: "refund.id",
         amount: refundAmount!
       };
     } catch (error) {
