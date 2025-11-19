@@ -27,7 +27,8 @@ export const appConfig = {
     accessKey: process.env.AWS_S3_ACCESS_KEY,
     secretKey: process.env.AWS_S3_SECRET_KEY,
     region: process.env.AWS_S3_BUCKET_REGION,
-    bucketName: process.env.AWS_S3_BUCKET_NAME
+    bucketName: process.env.AWS_S3_BUCKET_NAME,
+    domain: process.env.AWS_S3_DOMAIN
   },
 
   // Stripe payment configuration
