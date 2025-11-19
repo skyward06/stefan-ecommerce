@@ -10,7 +10,7 @@ export async function Logo() {
     <FlexBox minWidth={100} alignItems="center">
       <Link href="/">
         {logo ? (
-          <LazyImage src={logo} alt={siteName || "Site Logo"} width={105} height={50} />
+          <LazyImage src={logo} alt={siteName || "Site Logo"} width={48} height={48} />
         ) : (
           <span>LOGO</span>
         )}
