@@ -12,7 +12,8 @@ export async function deleteObject(key: string) {
 }
 
 export function getS3Url(name: string) {
-  return `https://${appConfig.aws.bucketName}.s3.${appConfig.aws.region}.amazonaws.com/${name}`;
+  // return `https://${appConfig.aws.bucketName}.s3.${appConfig.aws.region}.amazonaws.com/${name}`;
+  return `https://${appConfig.aws.domain}/${name}`;
 }
 
 export function getKeyFromUrl(url: string) {
