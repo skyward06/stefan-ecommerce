@@ -1,15 +1,70 @@
 import NextAuth from "next-auth";
 import { PrismaAdapter } from "@auth/prisma-adapter";
+import Credentials from "next-auth/providers/credentials";
+import { CredentialsSignin } from "next-auth";
 
 import prisma from "lib/prisma";
 import authConfig from "./auth.config";
 
 import { mergeCart } from "app/api/carts/merge-cart";
 import { appConfig } from "utils/config";
+import { comparePassword } from "lib/password";
+
+class CustomError extends CredentialsSignin {
+  code = "custom-error";
+}
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
   session: { strategy: "jwt" },
+  providers: [
+    ...authConfig.providers,
+    Credentials({
+      name: "credentials",
+      credentials: {
+        email: { label: "Email", type: "text" },
+        password: { label: "Password", type: "password" }
+      },
+      async authorize({ email, password }) {
+        try {
+          if (!email || !password) {
+            throw new Error("Invalid username or password");
+          }
+
+          const user = await prisma.user.findUnique({
+            where: { email: email as string }
+          });
+
+          if (!user) {
+            throw new Error("Invalid username or password");
+          }
+
+          const verifyPassword = await comparePassword(
+            password as string,
+            user.password!
+          );
+
+          if (!verifyPassword) {
+            throw new Error("Invalid username or password");
+          }
+
+          return {
+            id: user.id,
+            role: user.role,
+            email: user.email,
+            image: user.image,
+            lastName: user.lastName,
+            firstName: user.firstName,
+            isVerified: user.isVerified
+          };
+        } catch (error) {
+          const errorMessage =
+            error instanceof Error ? error.message : "An unknown error occurred";
+          throw new CustomError(errorMessage);
+        }
+      }
+    })
+  ],
   events: {
     // async linkAccount({ user }) {
     //   await prisma.user.update({
@@ -101,6 +156,5 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     signIn: appConfig.auth.login,
     signOut: appConfig.auth.afterLogout,
     newUser: appConfig.auth.newUser
-  },
-  ...authConfig
+  }
 });

@@ -16,9 +16,6 @@ const nextConfig: NextConfig = {
         hostname: "file.shoptxc.com"
       }
     ]
-  },
-  eslint: {
-    ignoreDuringBuilds: true
   }
 };
 
