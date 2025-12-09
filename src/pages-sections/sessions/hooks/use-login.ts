@@ -14,8 +14,8 @@ const dashboardRoutes = {
 };
 
 const initialValues = {
-  email: "admin@example.com",
-  password: "Admin123"
+  email: "",
+  password: ""
 };
 
 const validationSchema = z.object({
