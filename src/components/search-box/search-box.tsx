@@ -34,8 +34,14 @@ export default function SearchBox() {
 
   const query = searchParams.get("query");
 
-  const [search, setSearch] = useState(query || "");
+  const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  // Set mounted flag on client to avoid hydration mismatch
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     setSearch(e.target.value);
@@ -70,13 +76,16 @@ export default function SearchBox() {
     [handleSearch]
   );
 
+  // Keep search in sync with URL changes after mount
   useEffect(() => {
+    if (!isMounted) return;
+
     if (query) {
       setSearch(query);
     } else {
       setSearch("");
     }
-  }, [query]);
+  }, [query, isMounted]);
 
   return (
     <StyledRoot>

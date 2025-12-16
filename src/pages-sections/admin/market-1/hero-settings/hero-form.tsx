@@ -60,7 +60,7 @@ export default function HeroForm({ settings }: { settings: Setting }) {
     try {
       const value = JSON.stringify(values.items);
 
-      if (settings.id) {
+      if (settings?.id) {
         await updateSettings(settings.id, { value });
       } else {
         await createSettings({ name: SETTINGS.hero, value });

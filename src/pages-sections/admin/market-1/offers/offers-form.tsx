@@ -37,7 +37,7 @@ export default function OffersForm({ settings }: { settings: Setting }) {
     try {
       const value = JSON.stringify(values);
 
-      if (settings.id) {
+      if (settings?.id) {
         await updateSettings(settings.id, { value });
       } else {
         await createSettings({ name: SETTINGS.offers, value });

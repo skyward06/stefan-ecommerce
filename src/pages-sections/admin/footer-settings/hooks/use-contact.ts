@@ -41,7 +41,7 @@ export default function useContact(settings: Setting) {
 
   const handleSubmitForm = handleSubmit(async (values) => {
     try {
-      if (settings.id) {
+      if (settings?.id) {
         await updateSettings(settings.id, { value: JSON.stringify(values) });
       } else {
         await createSettings({

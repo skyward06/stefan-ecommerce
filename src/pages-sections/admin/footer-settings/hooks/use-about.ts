@@ -40,7 +40,7 @@ export default function useAbout(settings: Setting) {
 
   const handleSubmitForm = handleSubmit(async (values) => {
     try {
-      if (settings.id) {
+      if (settings?.id) {
         await updateSettings(settings.id, {
           value: JSON.stringify(values.links)
         });
