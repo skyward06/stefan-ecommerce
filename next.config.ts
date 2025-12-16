@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "file.shoptxc.com"
+        hostname: process.env.AWS_S3_DOMAIN || "file.shoptxc.com"
       }
     ]
   }
