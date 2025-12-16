@@ -15,8 +15,8 @@ import { HEADER_KEYS } from "utils/constants";
 import { createSettings, updateSettings } from "services/settings";
 
 interface Props {
-  id: string;
-  data: string;
+  id?: string | null;
+  data?: string | null;
 }
 
 export function NavigationSettingsPageView({ id, data }: Props) {
