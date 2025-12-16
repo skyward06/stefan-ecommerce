@@ -25,7 +25,7 @@ export default async function Section2() {
 
       <Grid container spacing={3}>
         {categories.map(({ icon, name, totalProduct, id, slug }) => (
-          <Grid size={{ xl: 1.5, md: 3, sm: 4, xs: 6 }} key={id}>
+          <Grid size={{ xl: 2, md: 3, sm: 4, xs: 6 }} key={id}>
             <CategoryCard
               slug={slug}
               name={name}

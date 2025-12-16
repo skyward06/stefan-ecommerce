@@ -12,40 +12,40 @@ export const Title = styled("h2")(() => ({
 
 export const StyledRoot = styled(Card)(({ theme }) => ({
   cursor: "pointer",
-  textAlign: "center",
-  padding: "2rem 0.5rem",
-  "& .icon-box": {
-    width: 60,
-    height: 60,
-    margin: "auto",
-    display: "grid",
-    borderRadius: 12,
-    placeItems: "center",
-    color: theme.palette.primary.main,
-    transition: "all 0.3s ease-in-out",
-    backgroundColor: theme.palette.grey[100],
-    "& .icon-wrapper": {
-      width: 25,
-      height: 25,
-      position: "relative"
+  position: "relative",
+  overflow: "hidden",
+  borderRadius: 16,
+  aspectRatio: "1 / 1",
+  "& .image-wrapper": {
+    position: "absolute",
+    inset: 0,
+    transition: "transform 0.3s ease-in-out",
+    "& img": {
+      objectFit: "cover"
     }
   },
   "& .content": {
-    paddingTop: "2rem",
-    textAlign: "center",
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    padding: "1.5rem",
+    background: "linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%)",
     "& h6": {
-      fontSize: 14,
+      fontSize: 16,
       fontWeight: 600,
-      transition: "all 0.3s ease-in-out"
+      color: theme.palette.common.white,
+      marginBottom: 4
     },
     "& p": {
-      fontSize: 12,
+      fontSize: 13,
       fontWeight: 500,
-      color: theme.palette.grey[600]
+      color: theme.palette.grey[300]
     }
   },
   ":hover": {
-    boxShadow: theme.shadows[5],
-    "& .content h6": { color: theme.palette.primary.main }
+    "& .image-wrapper": {
+      transform: "scale(1.08)"
+    }
   }
 }));

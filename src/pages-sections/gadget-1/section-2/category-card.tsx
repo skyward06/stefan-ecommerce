@@ -13,10 +13,14 @@ export default function CategoryCard({ icon, name, totalProduct, slug }: Props) 
   return (
     <Link href={`/products?category=${slug}`}>
       <StyledRoot>
-        <div className="icon-box">
-          <div className="icon-wrapper">
-            <Image fill alt={name} sizes="25px" loading="lazy" src={icon} />
-          </div>
+        <div className="image-wrapper">
+          <Image
+            fill
+            alt={name}
+            sizes="(max-width: 600px) 100vw, 25vw"
+            loading="lazy"
+            src={icon}
+          />
         </div>
 
         <div className="content">
