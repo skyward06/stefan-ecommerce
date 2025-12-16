@@ -1,13 +1,17 @@
 import { z } from "zod";
 
+const optionalUrl = z
+  .union([z.string().url("Invalid URL format"), z.literal("")])
+  .optional();
+
 export const socialLinksValidationSchema = z
   .object({
-    twitter: z.string().url("Invalid URL format").optional(),
-    youtube: z.string().url("Invalid URL format").optional(),
-    facebook: z.string().url("Invalid URL format").optional(),
-    linkedin: z.string().url("Invalid URL format").optional(),
-    instagram: z.string().url("Invalid URL format").optional(),
-    appStore: z.string().url("Invalid URL format").optional(),
-    playStore: z.string().url("Invalid URL format").optional()
+    twitter: optionalUrl,
+    youtube: optionalUrl,
+    facebook: optionalUrl,
+    linkedin: optionalUrl,
+    instagram: optionalUrl,
+    appStore: optionalUrl,
+    playStore: optionalUrl
   })
-  .catchall(z.string().url("Invalid URL format").optional());
+  .catchall(optionalUrl);
