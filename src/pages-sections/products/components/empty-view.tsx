@@ -23,17 +23,17 @@ export default function EmptyView() {
         your filters or search terms.
       </Typography>
 
-      <Button
-        disableElevation
-        variant="contained"
-        color="primary"
-        size="large"
-        sx={{ mt: 2 }}
-        LinkComponent={Link}
-        href="/products"
-      >
-        Clear all filters
-      </Button>
+      <Link href="/products" style={{ textDecoration: "none" }}>
+        <Button
+          disableElevation
+          variant="contained"
+          color="primary"
+          size="large"
+          sx={{ mt: 2 }}
+        >
+          Clear all filters
+        </Button>
+      </Link>
     </Box>
   );
 }
