@@ -23,12 +23,12 @@ export const getProducts = cache(() => {
       isPublished: true,
       quantity: {
         gt: 0
-      },
-      shop: {
-        stripeUserId: {
-          not: null
-        }
       }
+      // shop: {
+      //   stripeUserId: {
+      //     not: null
+      //   }
+      // }
     },
     orderBy: {
       createdAt: "desc"
