@@ -9,7 +9,11 @@ import { HeadingBlock } from "./components/heading-block";
 
 import type { TiptapEditorProps } from "./types";
 
-export function Toolbar({ editor }: TiptapEditorProps) {
+interface ToolbarProps extends TiptapEditorProps {
+  children?: React.ReactNode;
+}
+
+export function Toolbar({ editor, children }: ToolbarProps) {
   if (!editor) return null;
 
   return (
@@ -203,6 +207,8 @@ export function Toolbar({ editor }: TiptapEditorProps) {
           }
         />
       </Stack>
+
+      {children}
     </Stack>
   );
 }

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import parse from "html-react-parser";
 
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
-import GlobalStyles from "@mui/material/GlobalStyles";
 
 import { constructMetadata } from "lib/metadata";
 import { getPage } from "services/pages";
+import HtmlRenderer from "components/HtmlRenderer";
 
 interface Props {
   params: Promise<{ pages: string[] }>;
@@ -49,27 +48,7 @@ export default async function Page({ params }: Props) {
         {pageData.title}
       </Typography>
 
-      <div>{parse(pageData.content)}</div>
-
-      <GlobalStyles
-        styles={{
-          h1: { marginTop: 40, marginBottom: 8 },
-          h2: { marginTop: 40, marginBottom: 8 },
-          h3: { marginTop: 24, marginBottom: 8 },
-          h4: { marginTop: 24, marginBottom: 8 },
-          h5: { marginTop: 24, marginBottom: 8 },
-          h6: { marginTop: 24, marginBottom: 8 },
-          p: { lineHeight: 1.7 },
-          ul: {
-            paddingLeft: "1.5rem"
-          },
-          li: {
-            lineHeight: 1.7,
-            listStyleType: "disc",
-            marginBottom: 8
-          }
-        }}
-      />
+      <HtmlRenderer html={pageData.content} />
     </Container>
   );
 }
