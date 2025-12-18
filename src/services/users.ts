@@ -9,6 +9,17 @@ interface getUsersOptions {
   currentUserId?: string;
 }
 
+interface Payload {
+  firstName: string;
+  lastName: string;
+  email: string;
+  role?: "ADMIN" | "SELLER" | "CUSTOMER";
+  phone?: string;
+  bio?: string;
+  dateOfBirth?: Date;
+  image?: string;
+}
+
 export const getUsers = cache(
   ({ page = 1, take = 10, query, currentUserId }: getUsersOptions) => {
     return prisma.user.findMany({
@@ -128,6 +139,10 @@ export const getUserOrderHistory = cache((userId: string) => {
     })
   ]);
 });
+
+export function updateUser(slug: string, data: Payload) {
+  return apiClient.patch(`/users/${slug}`, data);
+}
 
 export function deleteUser(id: string) {
   return apiClient.delete(`/users/${id}`);
