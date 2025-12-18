@@ -7,9 +7,14 @@ import MenuItem from "@mui/material/MenuItem";
 
 import { FormProvider, TextField } from "components/form-hook";
 import { useUserForm } from "../hooks/use-user-form";
+import User from "models/User.model";
 
-export default function UserForm() {
-  const { handleSubmitForm, isSubmitting, methods } = useUserForm();
+interface Props {
+  user?: User;
+}
+
+export default function UserForm({ user }: Props) {
+  const { handleSubmitForm, isSubmitting, methods } = useUserForm({ user });
 
   return (
     <Card className="p-3">
