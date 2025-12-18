@@ -8,6 +8,8 @@ import useToast from "hooks/useToast";
 import FlexBox from "components/flex-box/flex-box";
 import { StyledIconButton, StyledTableCell, StyledTableRow } from "../../styles";
 import { deleteUser } from "services/users";
+import Link from "next/link";
+import Edit from "@mui/icons-material/Edit";
 
 const STYLE = { fontWeight: 400 };
 
@@ -71,6 +73,12 @@ export default function UserRow({ user }: { user: User }) {
       </StyledTableCell>
 
       <StyledTableCell align="center">
+        <Link href={`/admin/users/${id}`}>
+          <StyledIconButton>
+            <Edit />
+          </StyledIconButton>
+        </Link>
+
         <StyledIconButton onClick={() => handleDeleteUser(id)}>
           <Delete />
         </StyledIconButton>
