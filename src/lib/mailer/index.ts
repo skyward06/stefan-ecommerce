@@ -2,15 +2,25 @@ import nodemailer from "nodemailer";
 import { appConfig } from "utils/config";
 import { emailTemplates, TemplateNames } from "./templates";
 
+const port = Number(appConfig.email.port!);
+
 const transporter = nodemailer.createTransport({
   host: appConfig.email.host!,
-  port: Number(appConfig.email.port!),
-  secure: appConfig.email.secure!,
+  port: port,
+  secure: port === 465, // true for 465, false for other ports
   from: appConfig.email.from!,
   auth: {
     user: appConfig.email.auth.user!,
     pass: appConfig.email.auth.pass!
-  }
+  },
+  // Additional TLS options for port 587
+  ...(port === 587 && {
+    requireTLS: true,
+    tls: {
+      ciphers: "SSLv3",
+      rejectUnauthorized: false
+    }
+  })
 });
 
 interface SendEmailArgs {

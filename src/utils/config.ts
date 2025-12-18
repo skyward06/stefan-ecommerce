@@ -45,7 +45,8 @@ export const appConfig = {
     from: process.env.EMAIL_FROM,
     host: process.env.EMAIL_SERVER_HOST,
     port: process.env.EMAIL_SERVER_PORT,
-    secure: process.env.NODE_ENV === "production",
+    // Use secure:true for port 465, false for port 587
+    secure: Number(process.env.EMAIL_SERVER_PORT) === 465,
     auth: {
       user: process.env.EMAIL_SERVER_USER,
       pass: process.env.EMAIL_SERVER_PASSWORD
