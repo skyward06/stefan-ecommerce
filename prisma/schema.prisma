@@ -39,6 +39,7 @@ enum PaymentMethod {
   CASH_ON_DELIVERY
   STRIPE
   PAYPAL
+  TXC_CRYPTO // TXC Payment Gateway for crypto payments
 }
 
 enum ShopStatus {
