@@ -20,6 +20,7 @@ import NotFoundView from "./components/not-found";
 import AddressItem from "./components/address-item";
 import OrderSummery from "./components/order-summery";
 import ShippingMethodSelector from "./components/shipping-method-selector";
+import PaymentMethodSelector from "./components/payment-method-selector";
 import { AddressForm } from "pages-sections/user-dashboard/address/address-form";
 
 import useCheckout from "./use-checkout";
@@ -36,6 +37,7 @@ interface Props {
 
 export function CheckoutPageView({ cart, addresses, countries }: Props) {
   const [shippingRate, setShippingRate] = useState(0);
+  const [paymentMethod, setPaymentMethod] = useState("TXC_CRYPTO");
 
   const itemsTotal = cart.items.reduce(
     (acc, item) => acc + item.price * item.quantity,
@@ -54,7 +56,7 @@ export function CheckoutPageView({ cart, addresses, countries }: Props) {
     handleCloseModal,
     handleFormSubmit,
     handleEditAddress
-  } = useCheckout({ cart, total });
+  } = useCheckout({ cart, total, paymentMethod });
 
   if (cart.totalItems === 0) return <NotFoundView />;
 
@@ -96,6 +98,9 @@ export function CheckoutPageView({ cart, addresses, countries }: Props) {
             {methods.watch("address") && (
               <ShippingMethodSelector setShippingRate={(rate) => setShippingRate(rate)} />
             )}
+
+            {/* PAYMENT METHOD SELECTOR */}
+            <PaymentMethodSelector value={paymentMethod} onChange={setPaymentMethod} />
 
             <Button
               id="submit"

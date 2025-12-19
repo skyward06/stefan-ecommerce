@@ -2,7 +2,7 @@ import { z } from "zod";
 import { isObjectId } from "lib/validators";
 
 export const orderItem = z.object({
-  variantId: z.string().refine(isObjectId, "Invalid variant id!").optional(),
+  variantId: z.string().refine(isObjectId, "Invalid variant id!").optional().nullable(),
   id: z
     .string({ required_error: "Item id is required!" })
     .refine(isObjectId, "Invalid item id!"),
@@ -26,7 +26,9 @@ export const checkoutValidationSchema = z.object({
     .string({ required_error: "Address is required!" })
     .refine(isObjectId, "Invalid address id!"),
   total: z.number({ required_error: "Total is required!" }),
-  paymentMethod: z.enum(["STRIPE", "PAYPAL", "CASH_ON_DELIVERY"]).default("STRIPE"),
+  paymentMethod: z
+    .enum(["STRIPE", "PAYPAL", "CASH_ON_DELIVERY", "TXC_CRYPTO"])
+    .default("TXC_CRYPTO"),
   items: z
     .array(orderItem, { required_error: "Items is required!" })
     .min(1, "At least one item is required!"),

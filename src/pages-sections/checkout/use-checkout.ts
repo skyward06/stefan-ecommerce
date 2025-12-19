@@ -8,6 +8,7 @@ import apiClient from "lib/api";
 
 import Cart from "models/Cart.model";
 import Address from "models/Address.model";
+import { PaymentMethod } from "@prisma/client";
 
 const validationSchema = z.object({
   address: z.string().nonempty("Select an address"),
@@ -18,9 +19,14 @@ const validationSchema = z.object({
 interface useCheckoutOptions {
   cart: Cart;
   total: number;
+  paymentMethod?: string;
 }
 
-export default function useCheckout({ cart, total }: useCheckoutOptions) {
+export default function useCheckout({
+  cart,
+  total,
+  paymentMethod = PaymentMethod.TXC_CRYPTO
+}: useCheckoutOptions) {
   const { errorToast } = useToast();
   const [openModal, setOpenModal] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
@@ -63,7 +69,8 @@ export default function useCheckout({ cart, total }: useCheckoutOptions) {
         items: cart.items,
         address: values.address,
         shippingRateId: values.shippingRateId,
-        shippingMethodId: values.shippingMethodId
+        shippingMethodId: values.shippingMethodId,
+        paymentMethod
       });
 
       window.location.href = data.url;

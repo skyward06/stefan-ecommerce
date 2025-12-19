@@ -2,6 +2,7 @@ import { APIError, handleAPIError } from "lib/errors";
 import { checkUserLoggedIn } from "../check-user-role";
 import { checkoutValidationSchema } from "./schema";
 import { OrderService } from "./order";
+import { PaymentMethod } from "@prisma/client";
 
 export async function POST(req: Request) {
   try {
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
       address,
       shippingRateId,
       shippingMethodId,
-      paymentMethod = "STRIPE"
+      paymentMethod = PaymentMethod.TXC_CRYPTO
     } = validation.data;
 
     const orderService = new OrderService();

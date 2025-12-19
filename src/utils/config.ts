@@ -40,6 +40,14 @@ export const appConfig = {
     redirectUri: `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/stripe`
   },
 
+  // TXC Payment Gateway configuration
+  txcGateway: {
+    apiUrl: process.env.TXC_GATEWAY_API_URL || "http://localhost:4000/graphql",
+    uiUrl: process.env.TXC_GATEWAY_UI_URL || "http://localhost:8080",
+    apiKey: process.env.TXC_GATEWAY_API_KEY || "",
+    webhookSecret: process.env.TXC_GATEWAY_WEBHOOK_SECRET || ""
+  },
+
   // Email configuration
   email: {
     from: process.env.EMAIL_FROM,

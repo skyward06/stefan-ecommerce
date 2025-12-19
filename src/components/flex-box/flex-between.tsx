@@ -1,3 +1,5 @@
+"use client";
+
 import Box, { BoxProps } from "@mui/material/Box";
 
 export default function FlexBetween({ children, ...props }: BoxProps) {
