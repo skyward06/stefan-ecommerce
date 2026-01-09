@@ -1,5 +1,6 @@
 import { UserRole } from "@prisma/client";
 import prisma from "lib/prisma";
+import { auth } from "lib/auth";
 
 import users from "./users.json";
 import brands from "./brands.json";
@@ -28,13 +29,27 @@ const userData = users.map((user) => ({
 
 export async function GET() {
   try {
-    // const user = await prisma.user.findMany({
-    //   select: { id: true }
-    // });
+    // Only allow in development environment
+    if (process.env.NODE_ENV !== "development") {
+      return Response.json(
+        { error: "Seeder is only available in development environment" },
+        { status: 403 }
+      );
+    }
 
-    // if (user && user.length > 0) {
-    //   throw new Error("Data already seeded");
-    // }
+    // Require authentication
+    const session = await auth();
+    if (!session || !session.user) {
+      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    // Require admin role
+    if (session.user.role !== UserRole.ADMIN) {
+      return Response.json(
+        { error: "Forbidden: Admin access required" },
+        { status: 403 }
+      );
+    }
 
     await prisma.brand.deleteMany();
     await prisma.category.deleteMany();

@@ -4,7 +4,7 @@ import { checkIsAdmin } from "../check-user-role";
 
 export async function GET() {
   try {
-    const isAdmin = checkIsAdmin();
+    const isAdmin = await checkIsAdmin();
     if (!isAdmin) {
       throw new APIError("Unauthorized Access!", 401);
     }
